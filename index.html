@@ -10,15 +10,15 @@
         />
         <link rel="icon" href="logo.jpg" />
         <script>
+            const root = document.documentElement;
             try {
-                var t = localStorage.getItem('theme');
-                if (!t)
-                    t = matchMedia('(prefers-color-scheme:dark)').matches
+                root.dataset.theme =
+                    localStorage.getItem('theme') ??
+                    (matchMedia('(prefers-color-scheme: dark)').matches
                         ? 'dark'
-                        : 'light';
-                document.documentElement.dataset.theme = t;
-            } catch (e) {
-                document.documentElement.dataset.theme = 'light';
+                        : 'light');
+            } catch {
+                root.dataset.theme = 'light';
             }
         </script>
         <link rel="stylesheet" href="styles.css" />
@@ -359,27 +359,6 @@
                 </footer>
             </main>
         </div>
-        <script>
-            var b = document.getElementById('theme'),
-                r = document.documentElement;
-            function label() {
-                var t =
-                    r.dataset.theme === 'dark'
-                        ? 'Switch to light mode'
-                        : 'Switch to dark mode';
-                b.setAttribute('aria-label', t);
-                b.title = t;
-            }
-            label();
-            b.addEventListener('click', function () {
-                var n = r.dataset.theme === 'dark' ? 'light' : 'dark';
-                r.dataset.theme = n;
-                try {
-                    localStorage.setItem('theme', n);
-                } catch (e) {}
-                label();
-            });
-            document.getElementById('y').textContent = new Date().getFullYear();
-        </script>
+        <script src="scripts.js" defer></script>
     </body>
 </html>
